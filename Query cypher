@@ -1,0 +1,93 @@
+CREATE
+// Users
+(u1:User {name: "Alice"}),
+(u2:User {name: "Bruno"}),
+(u3:User {name: "Carla"}),
+(u4:User {name: "Daniel"}),
+(u5:User {name: "Eduarda"}),
+(u6:User {name: "Felipe"}),
+(u7:User {name: "Gabriela"}),
+(u8:User {name: "Henrique"}),
+(u9:User {name: "Isabela"}),
+(u10:User {name: "João"}),
+
+// Movies
+(m1:Movie {title: "Inception", year: 2010}),
+(m2:Movie {title: "The Matrix", year: 1999}),
+(m3:Movie {title: "Interstellar", year: 2014}),
+(m4:Movie {title: "The Dark Knight", year: 2008}),
+(m5:Movie {title: "Titanic", year: 1997}),
+
+// Series
+(s1:Series {title: "Breaking Bad", year: 2008}),
+(s2:Series {title: "Stranger Things", year: 2016}),
+(s3:Series {title: "Game of Thrones", year: 2011}),
+(s4:Series {title: "The Office", year: 2005}),
+(s5:Series {title: "The Mandalorian", year: 2019}),
+
+// Genres
+(g1:Genre {name: "Sci-Fi"}),
+(g2:Genre {name: "Drama"}),
+(g3:Genre {name: "Action"}),
+(g4:Genre {name: "Fantasy"}),
+(g5:Genre {name: "Comedy"}),
+
+// Actors
+(a1:Actor {name: "Leonardo DiCaprio"}),
+(a2:Actor {name: "Keanu Reeves"}),
+(a3:Actor {name: "Matthew McConaughey"}),
+(a4:Actor {name: "Bryan Cranston"}),
+(a5:Actor {name: "Emilia Clarke"}),
+(a6:Actor {name: "Pedro Pascal"}),
+
+// Directors
+(d1:Director {name: "Christopher Nolan"}),
+(d2:Director {name: "James Cameron"}),
+(d3:Director {name: "Lana Wachowski"}),
+(d4:Director {name: "Vince Gilligan"}),
+
+// ACTED_IN
+(a1)-[:ACTED_IN]->(m1),
+(a1)-[:ACTED_IN]->(m5),
+(a2)-[:ACTED_IN]->(m2),
+(a3)-[:ACTED_IN]->(m3),
+(a4)-[:ACTED_IN]->(s1),
+(a5)-[:ACTED_IN]->(s3),
+(a6)-[:ACTED_IN]->(s5),
+
+// DIRECTED
+(d1)-[:DIRECTED]->(m1),
+(d1)-[:DIRECTED]->(m3),
+(d1)-[:DIRECTED]->(m4),
+(d2)-[:DIRECTED]->(m5),
+(d3)-[:DIRECTED]->(m2),
+(d4)-[:DIRECTED]->(s1),
+
+// IN_GENRE
+(m1)-[:IN_GENRE]->(g1),
+(m2)-[:IN_GENRE]->(g1),
+(m3)-[:IN_GENRE]->(g1),
+(m4)-[:IN_GENRE]->(g3),
+(m5)-[:IN_GENRE]->(g2),
+(s1)-[:IN_GENRE]->(g2),
+(s2)-[:IN_GENRE]->(g1),
+(s3)-[:IN_GENRE]->(g4),
+(s4)-[:IN_GENRE]->(g5),
+(s5)-[:IN_GENRE]->(g3),
+
+// WATCHED with rating
+(u1)-[:WATCHED {rating: 5}]->(m1),
+(u2)-[:WATCHED {rating: 4}]->(m2),
+(u3)-[:WATCHED {rating: 5}]->(m3),
+(u4)-[:WATCHED {rating: 5}]->(m4),
+(u5)-[:WATCHED {rating: 4}]->(m5),
+(u6)-[:WATCHED {rating: 5}]->(s1),
+(u7)-[:WATCHED {rating: 4}]->(s2),
+(u8)-[:WATCHED {rating: 5}]->(s3),
+(u9)-[:WATCHED {rating: 3}]->(s4),
+(u10)-[:WATCHED {rating: 5}]->(s5),
+(u1)-[:WATCHED {rating: 4}]->(s1),
+(u2)-[:WATCHED {rating: 5}]->(m4),
+(u3)-[:WATCHED {rating: 3}]->(s4),
+(u4)-[:WATCHED {rating: 4}]->(s2),
+(u5)-[:WATCHED {rating: 5}]->(m1);
